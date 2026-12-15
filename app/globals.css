@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f6f4ec;
+  --color-ink: #16150f;
+  --color-forest: #0f5132;
+  --color-forest-soft: #e4ede6;
+  --color-rule: #d9d5c7;
+  --font-sans: var(--font-plex-arabic), "Segoe UI", system-ui, sans-serif;
+}
+
+html { background: var(--color-paper); }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #0f5132; color: #fff; }
+
+.rule { border-color: var(--color-rule); }
+
+.panel-in { animation: panel-in 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rule-draw { transform-origin: right center; animation: rule-draw 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in, .rule-draw { animation: none; }
+  * { transition-duration: 1ms !important; }
+}
+
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+.prose-masar h2 { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
+.prose-masar h3 { font-size: 1.05rem; font-weight: 700; margin: 1.2rem 0 0.4rem; color: #0f5132; }
+.prose-masar p { line-height: 2; margin: 0.6rem 0; color: #3b3a30; }
